@@ -1,0 +1,27 @@
+### Business Requirements Document (BRD): Auth Service Token Validation
+
+#### Token Issuance
+- Tokens are issued upon successful authentication.
+- Each token is unique and tied to the user session.
+- Tokens include metadata such as user ID, roles, and permissions.
+
+#### Validation Rules
+- Tokens must be validated against the issuing authority.
+- Validation includes checking the token signature and expiration.
+- Tokens must be checked for tampering or unauthorized modifications.
+
+#### Expiry and Refresh Behavior
+- Tokens have a fixed expiration time (e.g., 1 hour).
+- Expired tokens must be refreshed using a refresh token.
+- Refresh tokens are long-lived and can be revoked if compromised.
+
+#### Error Handling
+- Invalid tokens return a 401 Unauthorized error.
+- Expired tokens return a 403 Forbidden error with a refresh prompt.
+- Detailed error messages must not expose sensitive information.
+
+#### Acceptance Criteria
+- Tokens must be validated within 100ms.
+- Expired tokens must trigger a refresh mechanism.
+- Error responses must comply with security best practices.
+- Logs must capture token validation failures for auditing purposes.
