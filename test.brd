@@ -1,0 +1,29 @@
+### Business Requirements Document (BRD): Auth Service Token Validation
+
+#### Token Issuance
+- Tokens are issued upon successful authentication of a user.
+- Tokens are generated using a secure algorithm (e.g., HMAC, RSA) to ensure integrity and authenticity.
+- Each token is associated with a unique user ID and contains metadata such as issued timestamp and expiration time.
+
+#### Validation Rules
+- Tokens must be validated on every API request to ensure authenticity.
+- Validation includes checking the token signature, expiration time, and associated user permissions.
+- Tokens must be transmitted securely using HTTPS to prevent interception.
+
+#### Expiry and Refresh Behavior
+- Tokens have a default expiration time of 1 hour.
+- Refresh tokens are issued alongside access tokens to allow seamless re-authentication.
+- Refresh tokens have a longer expiration time (e.g., 30 days) and can be used to obtain new access tokens.
+- If a refresh token is used, the old access token is invalidated.
+
+#### Error Handling
+- If a token is invalid or expired, the API must return a 401 Unauthorized status code with a clear error message.
+- Detailed error codes should be provided to differentiate between invalid and expired tokens.
+- Logs must capture invalid token attempts for security monitoring.
+
+#### Acceptance Criteria
+- Tokens are securely generated and validated using industry-standard algorithms.
+- Expired tokens are rejected, and users are prompted to refresh their session.
+- Invalid token attempts are logged and flagged for review.
+- All token-related communications are encrypted using HTTPS.
+- The system must handle at least 10,000 token validations per second under peak load conditions.
